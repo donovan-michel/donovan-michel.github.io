@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My hobbies · Donovan Michel</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="./" class="brand">Donovan Michel</a>
+<nav><a href="https://github.com/donovan-michel">GitHub ↗</a></nav></header>
+<main><div class="hobby" id="play"><article>
+<small>01 &nbsp; / &nbsp; MY HOBBIES</small>
+<h1>Rubik’s <br>Cube<span>.</span></h1>
+<p>I love the moment a scramble starts to make sense and the last few pieces click into place. Try a solve yourself!</p>
+<div class="actions"><button id="shuffle">⤨ &nbsp; Scramble</button><button id="reset">Reset</button></div>
+</article>
+<section>
+<div class="scene">
+<div class="floor"></div>
+<div id="cube"></div>
+<div class="camera" aria-label="Rear view of the cube" role="img">
+  <div id="rear"></div>
+  <div class="caption">Rear view</div>
+</div>
+<div class="hud" aria-live="polite" aria-atomic="true">
+<div><strong id="score">00</strong> MOVES</div><div id="status"></div>
+</div>
+</div>
+<div id="guide"><div class="row"><b>Keyboard shortcuts</b><button id="undo">↶ Undo (Z)</button></div><div id="moves"></div>
+<p>Hold <kbd>Shift</kbd> with a key or click to reverse.</p></div>
+</section></div>
+<div class="hobby" id="badminton">
+<article>
+<small>02 &nbsp; / &nbsp; MY HOBBIES</small>
+<h2>Badminton<span>.</span></h2>
+<p>My favorite part is keeping a rally going. How many shots can you return?</p>
+</article>
+<section aria-label="Badminton rally game">
+<div class="court">
+  <div class="row"><b>Rally &nbsp; <output id="rally">0</output></b><b>Best &nbsp; <output id="best">0</output></b></div>
+  <svg id="arena" viewBox="0 0 540 380" role="img" aria-label="Looking over your racket toward the far end of the court">
+    <defs>
+      <linearGradient id="turf" x2="0" y2="1">
+        <stop stop-color="#106452"/><stop offset="1" stop-color="#21aa86"/>
+      </linearGradient>
+      <pattern id="strings" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5V0H5" fill="none" stroke="#fff" opacity=".65"/></pattern>
+      <g id="racket" stroke-linecap="round">
+        <path d="M0 34V155" stroke="#151525" stroke-width="9"/>
+        <path d="M0 34V113" stroke="#eee" stroke-width="4"/>
+        <path d="M0 115V159" stroke="#151525" stroke-width="17"/>
+        <path d="M0 116V120" stroke="currentColor" stroke-width="18"/>
+        <ellipse rx="39" ry="51" fill="url(#strings)" stroke="#132332" stroke-width="10"/>
+        <ellipse rx="39" ry="51" fill="none" stroke="currentColor" stroke-width="6"/>
+      </g>
+    </defs>
+    <path d="M0 5L166 96H0M540 5L374 96H540" fill="#ffffff06"/>
+    <path d="M0 15L129 73M540 15L411 73" stroke="#afffea" stroke-width="6" stroke-dasharray="19 5"/>
+    <path d="M0 114H540V380H0Z" fill="#104c48"/>
+    <path d="M152 114H388L585 380H-45Z" fill="url(#turf)"/>
+    <g fill="none" stroke="#ddfff1" stroke-width="2.5">
+      <path d="M-45 380L152 114H388L585 380M10 380L173 114M530 380L367 114M141 130H399M119 159H421M62 237H478M0 322H540M270 114V159M270 237V380"/>
+    </g>
+    <ellipse id="farShadow" cx="270" cy="142" rx="28" ry="6" fill="#06293377"/>
+    <use id="opponent" href="#racket" color="#ff7373" transform="translate(270 79) rotate(-22) scale(.43)"/>
+    <path d="M81 193V124H459V193" stroke="#101c29" stroke-width="7" fill="none"/>
+    <path d="M81 124H459V172H81Z" fill="#09242c99"/>
+    <path d="M81 124H459V172H81Z" fill="url(#strings)" opacity=".55"/>
+    <path d="M78 124H462" stroke="white" stroke-width="5"/>
+    <ellipse id="shadow" cx="270" cy="142" rx="10" ry="4" fill="#03273288"/>
+    <g id="target" transform="translate(270 254)">
+      <circle r="48" stroke="#fff" stroke-dasharray="6 6" fill="#fff1" stroke-width="2"/>
+      <circle id="ring" r="57" fill="none" stroke="#ffe044" stroke-width="4"/>
+    </g>
+    <use href="#racket" id="player" transform="translate(315 268) rotate(-26)" color="#ffe044"/>
+    <g id="shuttle" transform="translate(268 70) rotate(25) scale(.7)">
+      <path d="M-6 0L-14 -28Q0 -35 14 -28L6 0Z" fill="white" stroke="#a3bfce"/>
+      <path d="M-3 -2L-7 -29M3 -2L7 -29M0 -3V-31" stroke="#b3c9d4"/>
+      <circle r="7" fill="#fff"/><path d="M-7 -3H7" stroke="#172443" stroke-width="5"/>
+    </g>
+    <text id="cue" x="270" y="357" text-anchor="middle" fill="white" font-size="21" font-weight="bold" stroke="#083a37" stroke-width="5" paint-order="stroke">Ready to serve</text>
+  </svg>
+</div>
+<div class="gamebar">
+<p id="feedback" role="status">When the ring turns green, aim your return left or right.</p>
+<button id="hit">Serve</button>
+<div id="aim" hidden><button aria-label="Aim left">←</button><button aria-label="Aim right">→</button></div>
+</div>
+</section></div></main>
+<script src="cube.js"></script>
+<script src="badminton.js"></script>
+</html>
+
